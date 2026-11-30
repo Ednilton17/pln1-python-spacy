@@ -56,9 +56,11 @@ for epoca in range(1000):
             for texto, entidades in batch
         ]
         modelo.update(examples=examples, losses=losses)
-    if epoca % 50 == 0:
+    if epoca % 100 == 0:
         print(f'Época {epoca}: {losses}')
         historico.append(losses.copy())
+
+modelo.to_disk('modelo')
 
 historico_loss = []
 for i in historico:
@@ -66,7 +68,7 @@ for i in historico:
 
 historico_loss = np.array(historico_loss)
 
-plt.plot(historico_loss)
+plt.plot(range(0,1000,100),historico_loss)
 plt.title('Progressão do erro')
 plt.xlabel('Épocas')
 plt.ylabel('Erro')
