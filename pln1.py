@@ -93,3 +93,24 @@ for local in documento2.ents:
             break
 
 print('Location Names:', location_names)
+
+p1 = pln('Olá')
+p2 = pln('Oi')
+p3 = pln('Ou')
+
+print(p1.similarity(p2))
+print(p2.similarity(p1))
+print(p1.similarity(p3))
+print(p2.similarity(p3))
+
+texto1 = pln('Quando será lançado o novo filme?')
+texto2 = pln('O novo filme será lançado mês que vem')
+texto3 = pln('Qual a cor do carro?')
+
+print(texto1.similarity(texto2))
+
+print(texto1.similarity(texto3))
+
+
+
+
