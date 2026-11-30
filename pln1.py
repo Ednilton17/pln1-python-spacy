@@ -108,8 +108,16 @@ texto2 = pln('O novo filme será lançado mês que vem')
 texto3 = pln('Qual a cor do carro?')
 
 print(texto1.similarity(texto2))
-
 print(texto1.similarity(texto3))
+
+texto = pln('gato cachorro cavalo pessoa')
+
+for texto1 in texto:
+    #print('------', texto1)
+    for texto2 in texto:
+        #print(texto2)
+        similaridade = int(texto1.similarity(texto2) * 100)
+        print('{} é {} Similar a {}'.format(texto1, similaridade, texto2))
 
 
 
